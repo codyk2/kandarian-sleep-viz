@@ -1,0 +1,59 @@
+/* StoryScatter — scrollytelling scatter that transitions across four scene states. */
+
+.StoryScatter {
+  width: 100%;
+  margin: 0;
+  display: block;
+  font-family: var(--font-sans);
+  color: var(--ink);
+}
+
+.StoryScatter__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* D3-managed text inside the SVG inherits font-family via these helpers. */
+.StoryScatter__svg .axis-label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.StoryScatter__svg .tick text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--ink-60);
+}
+
+.StoryScatter__svg .legend-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--ink-60);
+}
+
+/* In-chart stat overlay (top-right corner). Used by scenes simple and residual. */
+.StoryScatter__svg .stat-num {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 400;
+  fill: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+.StoryScatter__svg .stat-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  fill: var(--ink-60);
+}
+
+@media (min-width: 1024px) {
+  .StoryScatter__svg .stat-num {
+    font-size: 38px;
+  }
+  .StoryScatter__svg .stat-label {
+    font-size: 13px;
+  }
+}

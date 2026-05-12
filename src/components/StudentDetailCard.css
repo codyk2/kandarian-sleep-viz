@@ -1,0 +1,196 @@
+/* StudentDetailCard — editorial profile card for a focused student. */
+
+.StudentDetailCard {
+  width: 100%;
+  max-width: 320px;
+  font-family: var(--font-sans);
+  color: var(--ink);
+}
+
+/* Inner wrapper is keyed in the component so unmount/remount triggers the
+   cross-fade. Starts at 0 and fades to 1 on mount via animation. */
+.StudentDetailCard__inner {
+  animation: StudentDetailCard__fadeIn 300ms ease-out both;
+}
+
+@keyframes StudentDetailCard__fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Empty / placeholder state */
+.StudentDetailCard__empty {
+  border: 1px dashed var(--ink-30);
+  border-radius: 6px;
+  padding: 24px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink-60);
+}
+
+/* Loaded state */
+.StudentDetailCard__body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.StudentDetailCard__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.StudentDetailCard__titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.StudentDetailCard__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 23px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.StudentDetailCard__id {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.StudentDetailCard__dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.StudentDetailCard__subhead {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-60);
+  line-height: 1.4;
+}
+
+.StudentDetailCard__divider {
+  height: 1px;
+  background-color: var(--ink-30);
+}
+
+/* Section blocks (Sleep, Grades) */
+.StudentDetailCard__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.StudentDetailCard__sectionHead {
+  margin: 0 0 2px 0;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+
+/* Big sleep headline number */
+.StudentDetailCard__headline {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.StudentDetailCard__headlineLabel {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-60);
+}
+
+.StudentDetailCard__inlineLabel {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-60);
+  margin-left: 6px;
+}
+
+.StudentDetailCard__naps {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+/* Numbers — monospace, sized per role */
+.StudentDetailCard__number {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.StudentDetailCard__number--lg {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+/* Chips for consistency / chronotype */
+.StudentDetailCard__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0;
+}
+
+.StudentDetailCard__chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink);
+  /* --ink-30 is rgba(26,26,26,0.18); chip background uses a lower
+     opacity of the same ink so chips read as quiet pills on cream. */
+  background-color: rgba(26, 26, 26, 0.08);
+}
+
+/* Key-value rows for grade fields */
+.StudentDetailCard__rows {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.StudentDetailCard__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+}
+
+.StudentDetailCard__rowLabel {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink-60);
+}
+
+/* Respect reduced motion: skip the fade. */
+@media (prefers-reduced-motion: reduce) {
+  .StudentDetailCard__inner {
+    animation: none;
+  }
+}

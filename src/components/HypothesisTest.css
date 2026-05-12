@@ -1,0 +1,195 @@
+.HypothesisTest {
+  width: 100%;
+  margin: 0;
+}
+
+/* ── Chip selector ───────────────────────────────────────────────────── */
+
+.HypothesisTest__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.HypothesisTest__chip {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ink-30);
+  background: transparent;
+  color: var(--ink-60);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+.HypothesisTest__chip:hover {
+  border-color: var(--ink-60);
+  color: var(--ink);
+}
+
+.HypothesisTest__chip.is-active {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+
+/* ── Hypothesis notation ─────────────────────────────────────────────── */
+
+.HypothesisTest__hypotheses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  margin-bottom: 12px;
+}
+
+.HypothesisTest__h0 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.HypothesisTest__hLabel {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.HypothesisTest__hLabel sub {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.75em;
+}
+
+.HypothesisTest__hEq {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  letter-spacing: 0.01em;
+}
+
+.HypothesisTest__hEq sub {
+  font-size: 0.75em;
+}
+
+/* ── SVG chart ───────────────────────────────────────────────────────── */
+
+.HypothesisTest__svg {
+  display: block;
+  width: 100%;
+}
+
+.HypothesisTest__tickLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--ink-60);
+}
+
+.HypothesisTest__axisLabel {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.HypothesisTest__observedLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--accent);
+  font-weight: 600;
+}
+
+/* ── Results block ───────────────────────────────────────────────────── */
+
+.HypothesisTest__results {
+  margin-top: 16px;
+}
+
+.HypothesisTest__resultGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 24px;
+  margin-bottom: 16px;
+}
+
+.HypothesisTest__resultRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.HypothesisTest__resultLabel {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-60);
+  white-space: nowrap;
+}
+
+.HypothesisTest__resultValue {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.HypothesisTest__resultValue sub {
+  font-size: 0.8em;
+}
+
+.HypothesisTest__conclusion {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-60);
+  margin: 0;
+}
+
+.HypothesisTest__conclusion.is-reject {
+  color: var(--ink);
+}
+
+.HypothesisTest__rejectWord {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ── Low-N fallback ──────────────────────────────────────────────────── */
+
+.HypothesisTest__lowN {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-60);
+  line-height: 1.55;
+  margin: 32px 0;
+}
+
+.HypothesisTest__lowN sub {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.8em;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .HypothesisTest__resultGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .HypothesisTest__hypotheses {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .HypothesisTest__chip {
+    transition: none;
+  }
+}

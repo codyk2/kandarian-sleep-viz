@@ -1,0 +1,127 @@
+/* ScrollStory layout
+ * Owns scrollytelling shell: sticky chart on the left, scrolling narrative on the right.
+ * All values reference the design tokens defined in src/App.css.
+ */
+
+.ScrollStory {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  width: 100%;
+  position: relative;
+}
+
+.ScrollStory__sticky {
+  position: sticky;
+  top: 0;
+  height: 55vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  background: var(--cream);
+}
+
+.ScrollStory__chartWrap {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.ScrollStory__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.ScrollStory__step {
+  min-height: 90vh;
+  max-width: 48ch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding-block: 48px;
+}
+
+.ScrollStory__step:first-child {
+  /* Push first scene's text down so the chart is fully visible on first paint. */
+  padding-top: 12vh;
+}
+
+.ScrollStory__kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+  transition: color 400ms ease;
+}
+
+.ScrollStory__title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--ink-60);
+  margin: 0;
+  transition: color 400ms ease;
+}
+
+.ScrollStory__body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-30);
+  margin: 0;
+  transition: color 400ms ease;
+}
+
+.ScrollStory__step.is-active .ScrollStory__kicker {
+  color: var(--accent);
+}
+
+.ScrollStory__step.is-active .ScrollStory__title {
+  color: var(--ink);
+}
+
+.ScrollStory__step.is-active .ScrollStory__body {
+  color: var(--ink);
+}
+
+.ScrollStory__end {
+  height: 50vh;
+}
+
+/* Desktop: two columns. Sticky chart on the left fills the viewport height. */
+@media (min-width: 1024px) {
+  .ScrollStory {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 42%);
+    gap: 64px;
+    align-items: start;
+  }
+
+  .ScrollStory__sticky {
+    height: 100vh;
+    background: transparent;
+  }
+
+  .ScrollStory__body {
+    font-size: 17px;
+  }
+
+  .ScrollStory__title {
+    font-size: 36px;
+  }
+}
+
+/* Reduced motion: kill the color transitions so nothing fades in/out. */
+@media (prefers-reduced-motion: reduce) {
+  .ScrollStory__kicker,
+  .ScrollStory__title,
+  .ScrollStory__body {
+    transition: none;
+  }
+}

@@ -1,0 +1,229 @@
+:root {
+  /* Color tokens */
+  --cream: #faf7f2;
+  --ink: #1a1a1a;
+  --ink-60: rgba(26, 26, 26, 0.60);
+  --ink-30: rgba(26, 26, 26, 0.18);
+  --dot: #2e4a7f;
+  --accent: #c8553d;
+  --good: #4a7c59;
+  --bad: #a14a3a;
+
+  /* Typography */
+  --font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Layout */
+  --max-width: 1440px;
+  --gutter-desktop: 80px;
+  --gutter-tablet: 40px;
+  --gutter-mobile: 24px;
+
+  /* Typography scale */
+  --body-size-desktop: 17px;
+  --body-size-mobile: 16px;
+  --line-height-body: 1.55;
+  --line-height-headline: 1.15;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--body-size-mobile);
+  line-height: var(--line-height-body);
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: var(--line-height-headline);
+  margin: 0;
+  color: var(--ink);
+}
+
+code,
+pre,
+kbd,
+samp,
+.mono,
+[data-numeric] {
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+
+/* Layout container */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-left: var(--gutter-mobile);
+  padding-right: var(--gutter-mobile);
+}
+
+/* App shell */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  padding-top: 64px;
+  padding-bottom: 40px;
+}
+
+.app-header h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 40px;
+  line-height: var(--line-height-headline);
+  letter-spacing: -0.01em;
+  max-width: 20ch;
+  margin-bottom: 16px;
+}
+
+.app-header .subtitle {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--ink-60);
+  letter-spacing: 0.02em;
+}
+
+.app-main {
+  flex: 1;
+  padding-top: 32px;
+  padding-bottom: 96px;
+}
+
+.placeholder {
+  border: 1px dashed var(--ink-30);
+  border-radius: 4px;
+  padding: 48px 32px;
+  color: var(--ink-60);
+  font-family: var(--font-sans);
+  font-size: var(--body-size-mobile);
+}
+
+.placeholder .count {
+  font-family: var(--font-mono);
+  color: var(--ink);
+  font-weight: 400;
+}
+
+
+/* Skip link — visible only on keyboard focus */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 4px;
+  transform: translateY(-200%);
+  transition: transform 150ms ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+}
+
+/* Loading state */
+.loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--ink-60);
+  letter-spacing: 0.02em;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .container {
+    padding-left: var(--gutter-tablet);
+    padding-right: var(--gutter-tablet);
+  }
+
+  .app-header h1 {
+    font-size: 56px;
+  }
+
+  .app-header .subtitle {
+    font-size: 15px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  body {
+    font-size: var(--body-size-desktop);
+  }
+
+  .container {
+    padding-left: var(--gutter-desktop);
+    padding-right: var(--gutter-desktop);
+  }
+
+  .app-header {
+    padding-top: 96px;
+    padding-bottom: 56px;
+  }
+
+  .app-header h1 {
+    font-size: 72px;
+  }
+
+  .app-header .subtitle {
+    font-size: 16px;
+  }
+
+  .placeholder {
+    font-size: var(--body-size-desktop);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

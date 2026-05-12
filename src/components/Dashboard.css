@@ -1,0 +1,251 @@
+.Dashboard {
+  width: 100%;
+  border-top: 1px solid var(--ink-30);
+  padding: 80px 0 96px;
+}
+
+.Dashboard__inner {
+  width: 100%;
+}
+
+.Dashboard__header {
+  margin-bottom: 28px;
+}
+
+.Dashboard__title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: var(--line-height-headline);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.Dashboard__subtitle {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--ink-60);
+  margin: 0;
+}
+
+.Dashboard__count {
+  font-family: var(--font-mono);
+  color: var(--ink);
+  font-weight: 400;
+}
+
+/* ------------------------------------------------------------------ */
+/* Controls bar (filters + X axis toggle)                              */
+/* ------------------------------------------------------------------ */
+.Dashboard__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 18px;
+  margin-bottom: 36px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--ink-30);
+}
+
+.Dashboard__filter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.Dashboard__filterLabel {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-60);
+}
+
+.Dashboard__filter select {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  background: var(--cream);
+  border: 1px solid var(--ink-30);
+  border-radius: 4px;
+  padding: 6px 30px 6px 10px;
+  color: var(--ink);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='none' stroke='%231a1a1a' stroke-width='1.5' d='M1 1l4 4 4-4'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  transition: border-color 150ms ease;
+}
+
+.Dashboard__filter select:hover,
+.Dashboard__filter select:focus {
+  border-color: var(--ink-60);
+}
+
+/* Hide focus ring for mouse clicks; keyboard users get a visible ring. */
+.Dashboard__filter select:focus {
+  outline: none;
+}
+
+.Dashboard__filter select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.Dashboard__reset {
+  align-self: flex-end;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.Dashboard__reset:hover {
+  background: var(--accent);
+  color: var(--cream);
+}
+
+.Dashboard__reset:focus {
+  outline: none;
+}
+
+.Dashboard__reset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.Dashboard__xAxisGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.Dashboard__xAxisChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.Dashboard__xAxisChip {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  background: transparent;
+  border: 1px solid var(--ink-30);
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: var(--ink-60);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.Dashboard__xAxisChip:hover {
+  border-color: var(--ink-60);
+  color: var(--ink);
+}
+
+.Dashboard__xAxisChip.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
+
+.Dashboard__xAxisChip:focus {
+  outline: none;
+}
+
+.Dashboard__xAxisChip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Charts area                                                         */
+/* ------------------------------------------------------------------ */
+.Dashboard__charts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-bottom: 56px;
+}
+
+.Dashboard__main {
+  min-width: 0;
+}
+
+.Dashboard__sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.Dashboard__translation {
+  margin-bottom: 40px;
+}
+
+.Dashboard__ridgeline {
+  margin-top: 24px;
+  padding-top: 32px;
+  border-top: 1px solid var(--ink-30);
+}
+
+.Dashboard__sectionTitle {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  margin: 0 0 16px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Empty state (no students after filtering)                           */
+/* ------------------------------------------------------------------ */
+.Dashboard__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 96px 32px;
+  border: 1px dashed var(--ink-30);
+  border-radius: 6px;
+  color: var(--ink-60);
+  font-family: var(--font-sans);
+}
+
+.Dashboard__empty p {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsive                                                          */
+/* ------------------------------------------------------------------ */
+@media (min-width: 768px) {
+  .Dashboard__title {
+    font-size: 40px;
+  }
+  .Dashboard__sectionTitle {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .Dashboard {
+    padding-top: 96px;
+    padding-bottom: 128px;
+  }
+  .Dashboard__title {
+    font-size: 48px;
+  }
+  .Dashboard__charts {
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 40px;
+  }
+}
