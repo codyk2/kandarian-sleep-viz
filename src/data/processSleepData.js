@@ -1,5 +1,6 @@
 import Papa from 'papaparse';
-import { mean as d3Mean, variance as d3Variance, deviation as d3Deviation } from 'd3';
+import { mean as d3Mean, deviation as d3Deviation } from 'd3';
+import { linearRegression, percentile } from './stats.js';
 
 // Cohort codes match the public PNAS dataset (cmu-sleep.csv).
 // The CSV ships with five cohort codes: lac1, lac2, nh, uw1, uw2.
@@ -47,18 +48,6 @@ function decodeFirstGen(v) {
   return 'Unknown';
 }
 
-// Linear interpolation percentile over a sorted ascending array.
-function percentile(sortedAsc, p) {
-  if (sortedAsc.length === 0) return null;
-  if (sortedAsc.length === 1) return sortedAsc[0];
-  const idx = (sortedAsc.length - 1) * p;
-  const lo = Math.floor(idx);
-  const hi = Math.ceil(idx);
-  if (lo === hi) return sortedAsc[lo];
-  const frac = idx - lo;
-  return sortedAsc[lo] * (1 - frac) + sortedAsc[hi] * frac;
-}
-
 // Assign quartile bucket given a sorted-ascending reference array and a value.
 // Returns the index 0..3 corresponding to the quartile. null-safe.
 function quartileIndex(sortedAsc, value) {
@@ -79,47 +68,6 @@ function gpaBucket(termGpa) {
   if (termGpa < 3.0) return '2.5-3.0';
   if (termGpa < 3.5) return '3.0-3.5';
   return '3.5+';
-}
-
-// Ordinary least squares for y = slope*x + intercept, plus r-squared.
-// Ignores pairs where either value is null/NaN.
-function linearRegression(xs, ys) {
-  const pairs = [];
-  for (let i = 0; i < xs.length; i++) {
-    const x = xs[i];
-    const y = ys[i];
-    if (x == null || y == null || Number.isNaN(x) || Number.isNaN(y)) continue;
-    pairs.push([x, y]);
-  }
-  if (pairs.length < 2) {
-    return { slope: null, intercept: null, rSquared: null, n: pairs.length };
-  }
-  const xArr = pairs.map((p) => p[0]);
-  const yArr = pairs.map((p) => p[1]);
-  const xBar = d3Mean(xArr);
-  const yBar = d3Mean(yArr);
-  const varX = d3Variance(xArr);
-  // cov(x,y) via population covariance isn't in d3; compute manually.
-  // Use sample covariance to match d3.variance (which is sample variance).
-  let covSum = 0;
-  for (let i = 0; i < xArr.length; i++) {
-    covSum += (xArr[i] - xBar) * (yArr[i] - yBar);
-  }
-  const covXY = covSum / (xArr.length - 1);
-  if (!varX || varX === 0) {
-    return { slope: null, intercept: null, rSquared: null, n: pairs.length };
-  }
-  const slope = covXY / varX;
-  const intercept = yBar - slope * xBar;
-  let ssRes = 0;
-  let ssTot = 0;
-  for (let i = 0; i < xArr.length; i++) {
-    const pred = slope * xArr[i] + intercept;
-    ssRes += (yArr[i] - pred) ** 2;
-    ssTot += (yArr[i] - yBar) ** 2;
-  }
-  const rSquared = ssTot === 0 ? null : 1 - ssRes / ssTot;
-  return { slope, intercept, rSquared, n: pairs.length };
 }
 
 /**

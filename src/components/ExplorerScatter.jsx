@@ -5,34 +5,17 @@ import {
   axisLeft,
   select,
   format as d3Format,
-  extent as d3Extent,
   easeCubicInOut,
   area as d3Area,
   curveMonotoneX,
   quadtree as d3Quadtree,
   pointer as d3Pointer,
 } from 'd3';
-import { bootstrapSlope, confidenceBand } from '../data/stats.js';
+import { bootstrapSlope, confidenceBand, percentile } from '../data/stats.js';
+import { computeResidualDomain, durationOr } from './chartHelpers.js';
 import './ExplorerScatter.css';
 
 const MARGIN = { top: 56, right: 32, bottom: 64, left: 64 };
-
-// Reduced motion check. Returns 0 if user prefers reduced motion, else `dur`.
-function durationOr(dur) {
-  if (typeof window === 'undefined' || !window.matchMedia) return dur;
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : dur;
-}
-
-// Linear-interpolated percentile over a sorted-ascending array.
-function percentileSortedAsc(sortedAsc, p) {
-  if (sortedAsc.length === 0) return null;
-  if (sortedAsc.length === 1) return sortedAsc[0];
-  const idx = (sortedAsc.length - 1) * p;
-  const lo = Math.floor(idx);
-  const hi = Math.ceil(idx);
-  if (lo === hi) return sortedAsc[lo];
-  return sortedAsc[lo] * (hi - idx) + sortedAsc[hi] * (idx - lo);
-}
 
 // Round a positive number up to a "clean" upper-bound suitable for an axis tick.
 // Picks a step size on the same order of magnitude and ceil-divides.
@@ -47,17 +30,6 @@ function ceilToCleanStep(value) {
   else step = 2;
   step *= mag;
   return Math.ceil(value / step) * step;
-}
-
-// Compute a symmetric residual Y-domain that pads 10% beyond actual extent.
-function computeResidualDomain(students) {
-  const vals = students
-    .map((s) => s.residualGpa)
-    .filter((v) => v != null && !Number.isNaN(v));
-  if (vals.length === 0) return [-1.2, 1.2];
-  const [lo, hi] = d3Extent(vals);
-  const reach = Math.max(Math.abs(lo), Math.abs(hi)) * 1.1;
-  return [-reach, reach];
 }
 
 // Per-axis configuration. xField is the key on the (possibly augmented) student
@@ -234,7 +206,7 @@ export default function ExplorerScatter({
       .filter((v) => v != null && !Number.isNaN(v))
       .sort((a, b) => a - b);
     if (vals.length === 0) return 1;
-    const p95 = percentileSortedAsc(vals, 0.95);
+    const p95 = percentile(vals, 0.95);
     return ceilToCleanStep(p95);
   }, [augmented, config.dynamicDomain]);
 

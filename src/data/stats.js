@@ -1,6 +1,7 @@
 // Statistical utilities for the sleep & GPA visualization.
 //
 // This module is the single source of truth for:
+//   - Linear regression and percentiles (used by the data pipeline and charts)
 //   - Bootstrap CIs on linear regression slopes
 //   - Per-subgroup slope estimates
 //   - Practical-significance translation (slope -> letter grade prose)
@@ -93,6 +94,28 @@ export function percentile(sortedAsc, p) {
 // -----------------------------------------------------------------------------
 // Public API
 // -----------------------------------------------------------------------------
+
+/**
+ * Least-squares line for y = slope * x + intercept, with R-squared.
+ * Skips pairs where either value is null/NaN.
+ *
+ * @returns {{slope, intercept, rSquared, n}} — null fields if degenerate.
+ */
+export function linearRegression(xs, ys) {
+  const pairs = xs.map((x, i) => ({ x, y: ys[i] }));
+  const clean = cleanPairs(pairs, 'x', 'y');
+  const n = clean.xs.length;
+  const fit = olsFit(clean.xs, clean.ys);
+  if (!fit) return { slope: null, intercept: null, rSquared: null, n };
+  const yBar = d3Mean(clean.ys);
+  let ssRes = 0;
+  let ssTot = 0;
+  for (let i = 0; i < n; i++) {
+    ssRes += (clean.ys[i] - (fit.slope * clean.xs[i] + fit.intercept)) ** 2;
+    ssTot += (clean.ys[i] - yBar) ** 2;
+  }
+  return { ...fit, rSquared: ssTot === 0 ? null : 1 - ssRes / ssTot, n };
+}
 
 /**
  * Bootstrap CI on the slope of `yKey ~ xKey`.

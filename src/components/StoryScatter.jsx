@@ -5,14 +5,12 @@ import {
   axisLeft,
   select,
   format as d3Format,
-  mean as d3Mean,
-  variance as d3Variance,
-  extent as d3Extent,
   easeCubicInOut,
   area as d3Area,
   curveMonotoneX,
 } from 'd3';
-import { confidenceBand } from '../data/stats.js';
+import { confidenceBand, linearRegression } from '../data/stats.js';
+import { computeResidualDomain, durationOr } from './chartHelpers.js';
 import './StoryScatter.css';
 
 const MARGIN = { top: 56, right: 32, bottom: 56, left: 64 };
@@ -36,47 +34,6 @@ const GPA_DOMAIN = [1.5, 4.0];
 // to avoid implying ordinality through color — only through opacity.
 const CUMGPA_RAMP_DOMAIN = [2.0, 4.0];
 const CUMGPA_ALPHA_DOMAIN = [0.25, 1.0];
-
-// Reduced motion check. Returns 0 if user prefers reduced motion, else `dur`.
-function durationOr(dur) {
-  if (typeof window === 'undefined' || !window.matchMedia) return dur;
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : dur;
-}
-
-// Ordinary least squares y = slope*x + intercept. Skips null/NaN pairs.
-function ols(xs, ys) {
-  const xArr = [];
-  const yArr = [];
-  for (let i = 0; i < xs.length; i++) {
-    const x = xs[i];
-    const y = ys[i];
-    if (x == null || y == null || Number.isNaN(x) || Number.isNaN(y)) continue;
-    xArr.push(x);
-    yArr.push(y);
-  }
-  if (xArr.length < 2) return { slope: null, intercept: null, n: xArr.length };
-  const xBar = d3Mean(xArr);
-  const yBar = d3Mean(yArr);
-  const varX = d3Variance(xArr);
-  if (!varX) return { slope: null, intercept: null, n: xArr.length };
-  let cov = 0;
-  for (let i = 0; i < xArr.length; i++) cov += (xArr[i] - xBar) * (yArr[i] - yBar);
-  cov /= xArr.length - 1;
-  const slope = cov / varX;
-  const intercept = yBar - slope * xBar;
-  return { slope, intercept, n: xArr.length };
-}
-
-// Compute a symmetric residual Y-domain that pads 10% beyond actual extent.
-function computeResidualDomain(students) {
-  const vals = students
-    .map((s) => s.residualGpa)
-    .filter((v) => v != null && !Number.isNaN(v));
-  if (vals.length === 0) return [-1.2, 1.2];
-  const [lo, hi] = d3Extent(vals);
-  const reach = Math.max(Math.abs(lo), Math.abs(hi)) * 1.1;
-  return [-reach, reach];
-}
 
 // Filter students to those visible under the chart's X-axis encoding.
 // Sleep-hours scenes drop students outside [4, 10]h.
@@ -145,7 +102,7 @@ export default function StoryScatter({ scene, students, stats }) {
     if (!students || students.length === 0) return { slope: null, intercept: null };
     const xs = students.map((s) => s.sleepHours);
     const ys = students.map((s) => s.residualGpa);
-    return ols(xs, ys);
+    return linearRegression(xs, ys);
   }, [students]);
 
   const residualDomain = useMemo(

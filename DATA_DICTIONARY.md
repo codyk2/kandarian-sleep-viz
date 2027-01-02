@@ -54,7 +54,7 @@ The raw CSV stores demographic values as numeric codes. They are decoded to read
 - Rows missing any of `subject_id`, `TotalSleepTime`, or `term_gpa` are dropped at ingestion. All 634 surviving rows have these three fields.
 - `bedtime_mssd` is winsorized at the 95th percentile *before* quartile bucketing. The clipped value is still used; the row is not removed.
 - Consistency uses winsorized values; chronotype uses raw values. The asymmetric treatment reflects which metric has problematic tails — `midpoint_sleep` is bounded by the clock and does not need clipping.
-- All regressions are sample-covariance OLS, matching d3's `d3.variance` (sample variance, not population). See the `linearRegression()` block in [`processSleepData.js`](src/data/processSleepData.js) for the implementation.
+- All regressions are sample-covariance OLS, matching d3's `d3.variance` (sample variance, not population). See `linearRegression()` in [`stats.js`](src/data/stats.js) for the implementation.
 
 ## Citation
 
