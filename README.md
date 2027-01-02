@@ -29,6 +29,8 @@ The residual slope is close to the paper's reported effect of about 0.07. This i
 
 ## Run it
 
+Needs Node 20.19+, or 22.12 and newer.
+
 ```bash
 npm install
 npm run dev
